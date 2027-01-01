@@ -15,3 +15,26 @@
 .officer-card .product-image img{object-fit:cover}
 @media(max-width:760px){.product-card,.product-card-inner,.product-card-face{min-height:420px}.product-image{height:210px}}
 @media(prefers-reduced-motion:reduce){.product-card-inner{transition:none}}
+
+
+/* Compact right-side farmer-inspired mobile navigation */
+@media(max-width:760px){
+ .nav-wrap{position:relative;gap:10px;padding:9px 15px}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:48px;height:42px;padding:0 12px;border:1px solid #b9d9c1;border-radius:14px;background:linear-gradient(145deg,#f8fff8,#e4f5e8);color:var(--deep);box-shadow:0 5px 14px #08723820;position:relative;overflow:hidden}
+ .menu-toggle::before{content:"";position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 35%,#ffffffa8 50%,transparent 65%);transform:translateX(-100%);animation:menu-sheen 4s ease-in-out infinite}
+ .menu-toggle .menu-mark{font-size:18px;line-height:1;animation:farmer-sway 2.8s ease-in-out infinite}
+ .menu-toggle .menu-lines{font-size:18px;font-weight:800;line-height:1;letter-spacing:-2px}
+ .menu-toggle:active{transform:scale(.96)}
+ .nav-links{display:flex;visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:calc(100% + 8px);right:10px;left:auto;width:min(82vw,310px);max-height:min(72vh,520px);overflow-y:auto;padding:12px;background:linear-gradient(155deg,#fbfffb,#eaf6ed);border:1px solid #c9e2ce;border-radius:18px;box-shadow:0 18px 45px #082c5030;flex-direction:column;align-items:stretch;gap:5px;transform:translateX(12px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+ .nav-links.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0) scale(1)}
+ .nav-links a{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:11px;font-size:14px;background:#ffffffc9}
+ .nav-links a::before{content:"🌱";font-size:15px}
+ .nav-links a:hover,.nav-links a.active{background:#dff1e3;color:var(--deep)}
+}
+@keyframes farmer-sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-2px)}}
+@keyframes menu-sheen{0%,65%,100%{transform:translateX(-100%)}82%{transform:translateX(100%)}}
+.product-image{background:linear-gradient(145deg,#f5faf5,#eaf4eb)}
+.product-image img{object-fit:contain;object-position:center;width:100%;height:100%;padding:10px;image-rendering:auto}
+.split-photo img,.gallery img{image-rendering:auto}
+img{backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){.menu-toggle .menu-mark,.menu-toggle::before{animation:none}.nav-links{transition:none}}
