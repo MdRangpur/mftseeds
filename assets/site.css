@@ -38,3 +38,41 @@
 .split-photo img,.gallery img{image-rendering:auto}
 img{backface-visibility:hidden}
 @media(prefers-reduced-motion:reduce){.menu-toggle .menu-mark,.menu-toggle::before{animation:none}.nav-links{transition:none}}
+
+
+/* Full-frame photography: never crop product or officer portraits */
+#product-grid .product-image,
+#officer-grid .product-image{
+  height:clamp(260px, 30vw, 340px);
+  min-height:260px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:linear-gradient(145deg,#f7fbf7,#e7f2e9);
+}
+#product-grid .product-image img,
+#officer-grid .product-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain !important;
+  object-position:center center;
+  padding:0 !important;
+  margin:auto;
+}
+#officer-grid .officer-card .product-image{
+  height:clamp(300px, 36vw, 390px);
+  min-height:300px;
+  background:linear-gradient(145deg,#f4faf5,#e3f0e6);
+}
+#officer-grid .officer-card .product-image img{
+  object-fit:contain !important;
+}
+@media(max-width:760px){
+  #product-grid .product-image{height:270px;min-height:270px}
+  #officer-grid .officer-card .product-image{height:340px;min-height:340px}
+}
